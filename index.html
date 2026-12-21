@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1115">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Kharch">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <title>Kharch</title>
+</head>
+<body>
+  <main id="app">
+    <!-- HOME -->
+    <section id="view-home" class="view active">
+      <div class="balance-card">
+        <div class="label">Remaining balance</div>
+        <div id="balance" class="balance">PKR 0</div>
+        <div class="month-stats">
+          <div><span class="label">This month in</span><span id="month-in" class="pos">PKR 0</span></div>
+          <div><span class="label">This month kharch</span><span id="month-out" class="neg">PKR 0</span></div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="btn-add" class="big-btn add" aria-label="Add money">+</button>
+        <button id="btn-kharch" class="big-btn kharch">Kharch</button>
+      </div>
+
+      <h2 class="section-title">Recent</h2>
+      <ul id="recent" class="entry-list"></ul>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="view-history" class="view">
+      <div class="month-nav">
+        <button class="nav-btn" data-hist-month="-1" aria-label="Previous month">‹</button>
+        <div id="hist-month" class="month-label"></div>
+        <button class="nav-btn" data-hist-month="1" aria-label="Next month">›</button>
+      </div>
+      <div id="hist-summary" class="summary-row"></div>
+      <div id="history"></div>
+    </section>
+
+    <!-- REPORTS -->
+    <section id="view-reports" class="view">
+      <div class="month-nav">
+        <button class="nav-btn" data-rep-month="-1" aria-label="Previous month">‹</button>
+        <div id="rep-month" class="month-label"></div>
+        <button class="nav-btn" data-rep-month="1" aria-label="Next month">›</button>
+      </div>
+      <div class="report-total">
+        <div class="label">Total kharch</div>
+        <div id="rep-total" class="rep-total neg">PKR 0</div>
+        <div id="rep-compare" class="label"></div>
+      </div>
+      <ul id="rep-cats" class="cat-bars"></ul>
+      <h2 class="section-title">Last 6 months</h2>
+      <div id="rep-trend" class="trend"></div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="view-settings" class="view">
+      <h2 class="section-title">Categories</h2>
+      <form id="cat-form" class="inline-form">
+        <input id="cat-input" type="text" placeholder="New category" maxlength="30" autocomplete="off">
+        <button type="submit">Add</button>
+      </form>
+      <ul id="cat-list" class="cat-list"></ul>
+
+      <h2 class="section-title">Backup</h2>
+      <div class="settings-buttons">
+        <button id="btn-export" class="wide-btn">Export CSV</button>
+        <label class="wide-btn">Import CSV<input id="import-file" type="file" accept=".csv,text/csv" hidden></label>
+      </div>
+      <p class="hint">Your data lives only on this phone. Export a CSV now and then and keep it in Files or iCloud Drive.</p>
+    </section>
+  </main>
+
+  <nav class="tabbar">
+    <button class="tab active" data-view="home"><span class="ti">⌂</span>Home</button>
+    <button class="tab" data-view="history"><span class="ti">☰</span>History</button>
+    <button class="tab" data-view="reports"><span class="ti">◔</span>Reports</button>
+    <button class="tab" data-view="settings"><span class="ti">⚙</span>Settings</button>
+  </nav>
+
+  <!-- ENTRY SHEET -->
+  <div id="sheet-backdrop" class="backdrop"></div>
+  <div id="sheet" class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-head">
+      <button id="sheet-cancel" class="link-btn">Cancel</button>
+      <div id="sheet-title" class="sheet-title">Kharch</div>
+      <button id="sheet-delete" class="link-btn danger">Delete</button>
+    </div>
+    <div id="amount-display" class="amount-display">PKR <span id="amount">0</span></div>
+
+    <div id="cat-picker" class="cat-picker"></div>
+
+    <div class="meta-row">
+      <input id="entry-note" type="text" placeholder="Note (optional)" maxlength="80" autocomplete="off">
+      <input id="entry-date" type="date">
+    </div>
+
+    <div class="keypad">
+      <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+      <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+      <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+      <button data-k="00">00</button><button data-k="0">0</button><button data-k="del" aria-label="Backspace">⌫</button>
+    </div>
+    <button id="sheet-save" class="save-btn">Save</button>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
